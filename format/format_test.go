@@ -61,7 +61,7 @@ func TestParseLineFormat(t *testing.T) {
 			name:     "subsequent commas",
 			s:        ",,",
 			sep:      ',',
-			expected: "ss",
+			expected: "sss",
 		},
 		{
 			name:     "string and float",
@@ -159,6 +159,33 @@ func TestParseLine(t *testing.T) {
 		expectedTimes   []time.Time
 		fails           bool
 	}{
+		{
+			name:            "empty numeric column",
+			i:               "1,,3",
+			sep:             ',',
+			format:          "fff",
+			expectedFloats:  []float64{1, 0, 3},
+			expectedStrings: []string{},
+			expectedTimes:   []time.Time{},
+		},
+		{
+			name:            "empty string between tabs",
+			i:               "1\t\t3",
+			sep:             '\t',
+			format:          "fsf",
+			expectedFloats:  []float64{1, 3},
+			expectedStrings: []string{""},
+			expectedTimes:   []time.Time{},
+		},
+		{
+			name:            "multiple spaces separate two values",
+			i:               "1   3",
+			sep:             ' ',
+			format:          "ff",
+			expectedFloats:  []float64{1, 3},
+			expectedStrings: []string{},
+			expectedTimes:   []time.Time{},
+		},
 		{
 			name:            "base case",
 			i:               "1,2,3",

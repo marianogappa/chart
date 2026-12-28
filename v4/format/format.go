@@ -65,9 +65,17 @@ func maxLineFormat(lfs map[string]int) string {
 	return lf
 }
 
+// Repeated spaces align columns, but adjacent delimiters such as commas
+// and tabs represent empty fields.
+func splitLine(line string, sep rune) []string {
+	if sep == ' ' {
+		return strings.FieldsFunc(strings.TrimSpace(line), func(r rune) bool { return r == ' ' })
+	}
+	return strings.Split(strings.TrimSpace(line), string(sep))
+}
+
 func parseLineFormat(s string, sep rune, df string) string {
-	s = string(regexp.MustCompile(string(sep)+"{2,}").ReplaceAll([]byte(s), []byte(string(sep))))
-	ss := strings.Split(strings.TrimSpace(s), string(sep))
+	ss := splitLine(s, sep)
 	lf := ""
 	for _, sc := range ss {
 		if _, err := strconv.ParseFloat(sc, 64); err == nil {
@@ -167,8 +175,7 @@ func NewLineFormat(lineFormat string, separator rune, dateFormat string) (LineFo
 
 // ParseLine parses one line of input according to the given format
 func (l LineFormat) ParseLine(line string) ([]float64, []string, []time.Time, error) {
-	line = string(regexp.MustCompile(string(l.Separator)+"{2,}").ReplaceAll([]byte(line), []byte(string(l.Separator))))
-	sp := strings.Split(strings.TrimSpace(line), string(l.Separator))
+	sp := splitLine(line, l.Separator)
 
 	fs := []float64{}
 	ss := []string{}
@@ -190,6 +197,10 @@ func (l LineFormat) ParseLine(line string) ([]float64, []string, []time.Time, er
 			}
 			ds = append(ds, d)
 		case Float:
+			if s == "" {
+				fs = append(fs, 0)
+				continue
+			}
 			f, err := strconv.ParseFloat(s, 64)
 			if err != nil {
 				return fs, ss, ds, fmt.Errorf("Couldn't convert %v to float given: %v", s, err)
