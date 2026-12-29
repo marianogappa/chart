@@ -267,3 +267,17 @@ func TestResolveOptions(t *testing.T) {
 		}
 	}
 }
+
+func TestPostgresTimestamp(t *testing.T) {
+	o, err := resolveOptions([]string{"postgres", "--lineFormat", "df"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, _, dates, err := o.lineFormat.ParseLine("2025-04-12 20:07:01.123456+02\t5")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(dates) != 1 || dates[0].UTC().Format("2006-01-02 15:04:05.999999") != "2025-04-12 18:07:01.123456" {
+		t.Fatalf("unexpected dates: %v", dates)
+	}
+}

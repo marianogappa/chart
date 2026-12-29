@@ -136,6 +136,8 @@ func resolveOptions(args []string) (options, error) {
 			o.dateFormat = "Jan _2 15:04:05.000"
 		case "StampMicro":
 			o.dateFormat = "Jan _2 15:04:05.000000"
+		case "postgres":
+			o.dateFormat = "2006-01-02 15:04:05-07"
 		case "mysql":
 			o.dateFormat = "2006-01-02 15:04:05"
 		case "debug":
