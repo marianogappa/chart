@@ -84,6 +84,13 @@ chart line --date-format 2006-01-02T15:04:05Z
 
 `chart` works great with [sql](https://github.com/MarianoGappa/sql), or with any `mysql -Nsre '...'` query.
 
+## Charting PostgreSQL output
+
+Use `chart line postgres` for PostgreSQL timestamps with a whole-hour UTC
+offset such as `2025-04-12 20:07:01.123456+02`. Fractional seconds are optional.
+For timestamps without a time zone use `--date-format '2006-01-02 15:04:05'`;
+for offsets such as `+05:30` use `--date-format '2006-01-02 15:04:05-07:00'`.
+
 ## I don't trust the chart is correct
 
 Me neither. Add `--debug` to double-check (e.g. some rows could be being ignored due to parse failures, separator could be incorrect, column types could be inferred wrongly).
