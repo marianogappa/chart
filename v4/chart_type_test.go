@@ -14,6 +14,18 @@ func TestResolveChartType(t *testing.T) {
 		expectedT chartType
 	}{
 		{
+			name:      "one float column uses row numbers",
+			t:         undefinedChartType,
+			lf:        "f",
+			expectedT: line,
+		},
+		{
+			name:      "one float column with explicit line chart",
+			t:         line,
+			lf:        "f",
+			expectedT: line,
+		},
+		{
 			name:      "default case",
 			t:         undefinedChartType,
 			lf:        "sf",

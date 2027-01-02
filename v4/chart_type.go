@@ -20,7 +20,7 @@ func _resolveChartType(ct chartType, f format.LineFormat) chartType {
 		return pie
 	case f.FloatCount >= 2 && !f.HasStrings:
 		return scatter
-	case f.FloatCount > 1:
+	case f.FloatCount > 1 || len(f.ColTypes) == 1:
 		return line
 	default:
 		return pie
@@ -37,11 +37,7 @@ func assertChartable(ct chartType, f format.LineFormat, datasetLength int) error
 		if !f.HasFloats || (f.FloatCount == 1 && !f.HasStrings && !f.HasDateTimes) {
 			return errIncompatibleFormat
 		}
-	case line:
-		if !f.HasFloats || (f.FloatCount < 2 && !f.HasStrings && !f.HasDateTimes) {
-			return errIncompatibleFormat
-		}
-	case scatter:
+	case line, scatter:
 		if !f.HasFloats {
 			return errIncompatibleFormat
 		}
