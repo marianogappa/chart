@@ -3,6 +3,8 @@ package chartjs
 import (
 	"reflect"
 	"testing"
+
+	chartDataset "github.com/marianogappa/chart/dataset"
 )
 
 func TestCalculateMinMaxFSS(t *testing.T) {
@@ -115,5 +117,17 @@ func TestPreprocessLabel(t *testing.T) {
 		if result != ts.expected {
 			t.Errorf("preprocessing labels: %v was not equal to %v", result, ts.expected)
 		}
+	}
+}
+
+func TestSingleFloatLine(t *testing.T) {
+	chart := New(Line, chartDataset.Dataset{FSS: [][]float64{{5}, {-1.5}, {0}}}, Options{})
+	data := chart.prepareLabelsAndDatasets()
+	if len(data.Datasets) != 1 {
+		t.Fatalf("expected one series, got %d", len(data.Datasets))
+	}
+	want := []cjsDataPoint{{X: "1", Y: "5"}, {X: "2", Y: "-1.5"}, {X: "3", Y: "0"}}
+	if got := data.Datasets[0].ComplexData; !reflect.DeepEqual(got, want) {
+		t.Errorf("got %v, want %v", got, want)
 	}
 }

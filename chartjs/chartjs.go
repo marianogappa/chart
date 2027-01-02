@@ -244,6 +244,9 @@ func (c ChartJS) prepareLabelsAndDatasets() cjsData {
 					usesTimeScale = true
 					d.X = "'" + c.data.TSS[i][0].Format("2006-01-02T15:04:05.999999999") + "'"
 					d.Y = fmt.Sprintf("%g", c.data.FSS[i][n])
+				} else if c.data.floatFieldLen() == 1 {
+					d.X = fmt.Sprint(i + 1)
+					d.Y = fmt.Sprintf("%g", c.data.FSS[i][0])
 				} else {
 					if n == len(c.data.FSS[0])-1 {
 						break outerLoop
